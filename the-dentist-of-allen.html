@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dentist of Allen — Book an Appointment | Allen, TX</title>
+<style>:root{--c:#0e7c86}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16212b;background:#f6f8fa}
+.banner{background:#16212b;color:#fff;text-align:center;padding:8px;font-size:13px}.banner b{color:#ffd166}
+header{background:linear-gradient(135deg,var(--c),#16212b);color:#fff;padding:56px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(28px,5vw,44px)}header p{opacity:.92;margin:4px 0}.doc{font-size:18px;font-weight:600}
+.btn{display:inline-block;background:#fff;color:var(--c);font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none;margin:14px 6px 0}
+.btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+main{max-width:960px;margin:0 auto;padding:28px 18px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{margin:34px 0 14px}label{display:block;font-weight:600;margin:14px 0 6px}
+select,input{width:100%;padding:12px;border:1px solid #ccd6dd;border-radius:10px;font-size:16px}
+.days,.slots{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600}
+.chip.sel{background:var(--c);color:#fff}.chip.off{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.book{background:var(--c);color:#fff;border:0;width:100%;padding:15px;border-radius:12px;font-size:17px;font-weight:700;margin-top:20px;cursor:pointer}
+#done{display:none;background:#e9f7ee;border:1px solid #2e7d4f;border-radius:14px;padding:18px;margin-top:18px}
+.sms{background:#16212b;color:#fff;border-radius:14px;padding:16px;margin-top:12px;font-size:15px;line-height:1.5}
+footer{text-align:center;color:#5b6b78;font-size:13px;padding:24px}</style></head><body>
+<div class="banner">Free demo prepared for <b>The Dentist of Allen</b> by Ismail Rahi — fictional patients only, no real data</div>
+<header><h1>The Dentist of Allen</h1><p class="doc">Dr. Robert Kim</p><p>Gentle general &amp; cosmetic dentistry in Allen</p><p>📍 Allen, TX &nbsp;·&nbsp; 🕐 Mon–Fri · 8:00 AM – 5:00 PM</p>
+<a class="btn" href="#book">Book an appointment</a><a class="btn alt" href="tel:(972) 727-8249">Call (972) 727-8249</a></header>
+<main><h2>Our services</h2><div class="grid"><div class="card">✓ Cleanings &amp; exams</div><div class="card">✓ Cosmetic dentistry</div><div class="card">✓ Crowns &amp; restorations</div><div class="card">✓ New patient visits</div></div>
+<h2 id="book">Book online in under a minute</h2><div class="card">
+<label>Visit type</label><select id="visit"><option>New patient exam</option><option>Cleaning</option><option>Cosmetic consultation</option><option>Tooth pain</option></select>
+<label>Choose a day</label><div class="days" id="days"></div>
+<label>Choose a time</label><div class="slots" id="slots"></div>
+<label>Your name</label><input id="pname" placeholder="e.g. Jordan Smith">
+<label>Mobile phone (for reminders)</label><input id="pphone" placeholder="(555) 123-4567">
+<button class="book" onclick="book()">Confirm appointment</button>
+<div id="done"></div></div>
+<h2>Automatic reminders</h2><div class="card"><p>Patients get a confirmation right away and a reminder the day before — fewer no-shows, fewer front-desk calls.</p>
+<div class="sms">📱 <b>Reminder preview:</b> “Hi Jordan, reminder: your appointment at The Dentist of Allen is tomorrow at 10:00 AM. Reply C to confirm or R to reschedule.”</div></div>
+</main><footer>The Dentist of Allen · Allen, TX · (972) 727-8249<br>Demo by Ismail Rahi — Basic $299 · Standard $399 · Premium $499 · Domain/hosting excluded</footer>
+<script>
+let day='',slot='';const daysEl=document.getElementById('days'),slotsEl=document.getElementById('slots');
+const times=['8:00 AM','9:00 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM','4:00 PM'];
+for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0)continue;
+const label=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const b=document.createElement('button');b.className='chip';b.textContent=label;
+b.onclick=()=>{day=label;document.querySelectorAll('#days .chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');renderSlots(i)};daysEl.appendChild(b)}
+function renderSlots(seed){slotsEl.innerHTML='';slot='';times.forEach((t,j)=>{const b=document.createElement('button');b.className='chip';b.textContent=t;
+if((seed+j)%4===0){b.classList.add('off');b.disabled=true}
+b.onclick=()=>{slot=t;document.querySelectorAll('#slots .chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel')};slotsEl.appendChild(b)})}
+function book(){const n=document.getElementById('pname').value.trim()||'Jordan';
+if(!day||!slot){alert('Please choose a day and a time.');return}
+const v=document.getElementById('visit').value,d=document.getElementById('done');d.style.display='block';
+d.innerHTML='✅ <b>Appointment confirmed (demo)</b><br>'+n+' — '+v+'<br>The Dentist of Allen, '+day+' at '+slot+
+'<div class="sms">📱 Confirmation sent: “Hi '+n+', you are booked at The Dentist of Allen on '+day+' at '+slot+'. We will remind you the day before.”</div>';
+d.scrollIntoView({behavior:'smooth'})}
+</script></body></html>
